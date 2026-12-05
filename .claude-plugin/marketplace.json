@@ -5,7 +5,7 @@
   "plugins": [
     {
       "name": "core",
-      "description": "On in every repository: grill-me, grilling, handoff, fable-orchestration, repo-setup, and a session-start hook that shows the repository's progress notes.",
+      "description": "On in every repository: grill-me, grilling, handoff, fable-orchestration, repo-setup (with the project memory), architecture, spec-audit, baseline (checklists drawn from published standards), delegate agents with a pinned model and limits, and hooks that show the repository's progress notes and enforce the delegation policy.",
       "source": "./plugins/core"
     },
     {
@@ -22,6 +22,16 @@
         "sha": "22f0b463e7a5e579904dd6211a520321035526f7"
       },
       "homepage": "https://github.com/obra/superpowers"
+    },
+    {
+      "name": "caveman",
+      "description": "Optional. JuliusBrussee/caveman v5.1.0, pinned to a commit. A terse answer-first voice for the agent's replies; code, commits and documents stay in plain prose. Brings its own hooks (needs Node) and about 2,000 tokens per session.",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/JuliusBrussee/caveman.git",
+        "sha": "35c0b3066f039a5e49f07faec2585270da15e37f"
+      },
+      "homepage": "https://github.com/JuliusBrussee/caveman"
     }
   ]
 }

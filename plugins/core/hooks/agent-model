@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# PreToolUse hook for the Agent tool: refuses a subagent call that would run
+# on the session's own model. A catch-all subagent called without `model`
+# inherits the main loop's model, which is usually the most expensive one.
+#
+# Allowed: any call that passes `model`, and any named agent type (it carries
+# its own model). Refused: no subagent_type, or a catch-all type, with no
+# `model`. Anything this script cannot read is allowed.
+#
+# Shell builtins only, no extension in the name: see progress-context.
+IFS= read -r -d '' input || true
+case "$input" in
+  *'"tool_input":{'*) ;;
+  *) exit 0 ;;
+esac
+# The payload is compact JSON, and a quote inside a string value is escaped,
+# so an unescaped "model": can only be a real key.
+call="${input#*\"tool_input\":}"
+case "$call" in
+  *'"model":'*) exit 0 ;;
+esac
+case "$call" in
+  *'"subagent_type":"general-purpose"'*|*'"subagent_type":"claude"'*) ;;
+  *'"subagent_type":'*) exit 0 ;;
+esac
+printf '%s\n' '{"hookSpecificOutput":{"hookEventName":"PreToolUse","permissionDecision":"deny","permissionDecisionReason":"This Agent call would run on the session model, which is usually the most expensive one. Call again with a kit agent that carries its own model and limits (subagent_type core:senior, core:worker or core:bulk), or pass model explicitly (opus, sonnet or haiku). The core:fable-orchestration skill says which tier fits."}}'
+exit 0

@@ -1,0 +1,16 @@
+# Forms and screens
+
+- Does every input have a label or instruction? [WCAG 3.3.2, 4.1.2]
+- Is an error named in text next to its field, with a suggestion where one is known, and is what the user typed kept? [WCAG 3.3.1, 3.3.3]
+- Can a submission that is legal, financial or changes stored data be checked, confirmed or undone? [WCAG 3.3.4]
+- Does everything work from the keyboard, with no trap, a sensible focus order and a focus indicator that is visible and not covered? [WCAG 2.1.1, 2.1.2, 2.4.3, 2.4.7, 2.4.11]
+- Are targets at least 24 by 24 CSS pixels, and does text have a contrast of at least 4.5:1? [WCAG 2.5.8, 1.4.3]
+- Are success, failure and progress messages announced to assistive technology without moving focus? [WCAG 4.1.3]
+- Does focusing or changing a field never cause an unexpected jump or submission? [WCAG 3.2.1, 3.2.2]
+- Is the user never asked to type again what they already gave in the same flow, and can the browser fill known fields? [WCAG 3.3.7, 1.3.5]
+- Does sign-in work with paste and a password manager, with no puzzle that has no alternative? [WCAG 3.3.8; ASVS 6.2.7]
+- Is text that came from a user written as text, never inserted as HTML? [ASVS 3.2.2]
+- Is personal data cleared from the client when the session ends? [ASVS 14.3.1]
+- Do the limits in the form match the ones the server enforces? The server's are the real ones. [ASVS 2.2.2]
+- Does every screen that loads data show something while loading, when there is nothing, and when loading failed, and is a second click on submit harmless? [practice]
+- Speed: see `performance.md`. [CWV]

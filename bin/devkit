@@ -1,0 +1,15 @@
+#!/usr/bin/env python3
+"""The kit's command: devkit plug | unplug | status | install | sync | link.
+
+The program is kit.py next to this file; this launcher only gives it a name
+that can sit on PATH. 'devkit link' puts it there.
+"""
+import sys
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import kit  # noqa: E402
+
+kit.PROG = "devkit"
+kit.main()
