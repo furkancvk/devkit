@@ -31,7 +31,6 @@ A model asked for a feature builds the happy path and stops. It skips what a car
 
 ### Now
 
-- Release 0.2.0: merge, tag, and confirm the test suite on Windows and macOS.
 - First real project set up from zero with the new flow; fix what that run shows.
 
 ### Next

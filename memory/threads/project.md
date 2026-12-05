@@ -6,7 +6,7 @@ updated: 2026-12-05
 
 # Project
 
-devkit is a Claude Code plugin marketplace with a small command to plug it into repositories. 0.1.1 is released. 0.2.0, which turns it from a set of pinned process skills into rules that are enforced, sourced and set up automatically, is written on the branch `core-0.2` and not yet merged.
+devkit is a Claude Code plugin marketplace with a small command to plug it into repositories. 0.2.0 is released (`v0.2.0`): it turned a set of pinned process skills into rules that are enforced, sourced and set up automatically.
 
 Related: [[delegation]] · [[baseline]] · [[setup-flow]] · `docs/product.md` · `CHANGELOG.md`
 
@@ -28,3 +28,4 @@ Related: [[delegation]] · [[baseline]] · [[setup-flow]] · `docs/product.md` �
 - Dropped: evaluation cases for the skills. Declined for now.
 - The kit's own repository was set up with the kit's documents (this folder, `AGENTS.md`, `docs/`), so that work on the kit follows the kit's rules. It cannot be plugged into itself; the working tree is tried with `claude --plugin-dir plugins/core`.
 - Open: release. Nothing of 0.2.0 is committed at the time of writing.
+- Released the same day: pull request #5 merged (commit 623eea2), tagged `v0.2.0`. CI passed on Windows, macOS and Linux, the first run on the first two since 0.1.1.

@@ -6,15 +6,13 @@ The top of this file is shown to the agent at the start of every session, so kee
 
 ## Now
 
-- core 0.2.0 is written on the branch `core-0.2` and not released: not merged, not tagged ([[project]]).
+- core 0.2.0 is released: merged in #5 and tagged `v0.2.0` on 2026-12-05 ([[project]]).
 
 ## Open
 
-- The test suite has run on Linux only since 0.1.1; Windows and macOS run in CI on the pull request.
 - Setup was run end to end once, on a small existing repository. The new-project interview has not been run end to end ([[setup-flow]]).
-- `caveman` is in the marketplace but was never installed through it ([[setup-flow]]).
+- `caveman` and `ui` are in the marketplace but were never installed through it; `core` and `superpowers` were ([[setup-flow]]).
 
 ## Next
 
-- Open the pull request, get CI green on all three systems, merge, tag `v0.2.0`.
 - Set up the first real project from zero and record what goes wrong.

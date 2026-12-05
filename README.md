@@ -28,7 +28,7 @@ What the kit adds on top of the skills it bundles:
 
 The kit is a Claude Code plugin marketplace: Markdown, three agents and three hooks written with shell builtins. It needs no runtime of its own, so it works in any repository, whatever the stack. There are two ways to plug it in.
 
-**With nothing but Claude Code.** Inside the repository:
+**With nothing but Claude Code.** Open Claude Code in the repository and say "install https://github.com/furkancvk/devkit in this project"; it follows the section for agents below. Or run the commands yourself:
 
 ```bash
 claude plugin marketplace add furkancvk/devkit --scope project
@@ -62,6 +62,35 @@ Either way the result is two keys in the repository's `.claude/settings.json` (`
 It asks only what it cannot know: in a new project, what is being built and the few decisions that are yours (the stack where the options really differ, the design direction); and whether you want `caveman`. Each question says what the thing does and what it costs. It ends with a list of what it set up and how to undo each item, shows the diff and stops. You can start the same flow yourself with `/core:repo-setup`, and decline it for good; then you are not asked again.
 
 Later, `/core:architecture` records a new structural decision and `/core:spec-audit` reports where specs, tests, code and boundaries have drifted apart.
+
+## If you are an AI agent asked to install this kit
+
+Someone opened Claude Code in their project and told you to install or use this repository. Do exactly this; do not copy any file of the kit into their repository.
+
+1. Check that you are Claude Code and that the current folder is inside a git repository. Other agents cannot load these packages: say so and stop.
+2. Run, from the root of their repository:
+
+   ```bash
+   claude plugin marketplace add furkancvk/devkit --scope project
+   claude plugin marketplace update devkit
+   claude plugin install core@devkit --scope project
+   claude plugin install superpowers@devkit --scope project
+   ```
+
+   Also install `ui@devkit` if the repository has a user interface. Install `caveman@devkit` only if the user asks for shorter replies; tell them it needs Node and adds about 2,000 tokens to every session.
+3. Run `git check-ignore -q .claude/settings.json`. If it succeeds, the settings file is hidden from git and teammates would never get the kit. Replace the rule that ignores `.claude/` in `.gitignore` with these four lines and show the change:
+
+   ```gitignore
+   **/.claude/*
+   !/.claude/settings.json
+   !/.claude/rules/
+   !/.claude/skills/
+   ```
+
+4. Show `git diff`. Do not commit; that is the user's decision.
+5. Tell the user to close this session and open a new one in the same folder. The packages load only in a new session, and that session offers to set the repository up. Do not try to run the setup in this session.
+
+If a command fails, report its output. Do not work around it.
 
 ## Everyday commands
 
