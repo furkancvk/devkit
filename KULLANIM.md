@@ -19,7 +19,7 @@ Dört paket vardır; ilk ikisi varsayılan olarak takılır:
 
 Kitin kendisi bir çalışma zamanı istemez: Markdown dosyaları, üç ajan ve kabuk yerleşikleriyle yazılmış üç hook'tur. Bu yüzden hangi dilde olursa olsun her repoda çalışır. İki yol var.
 
-**Yalnız Claude Code ile** (başka hiçbir şey gerekmez), reponun içinde:
+**Yalnız Claude Code ile** (başka hiçbir şey gerekmez). En kısası: projende `claude` aç ve "şu repoyu bu projede kur: https://github.com/furkancvk/devkit" de. Claude README'deki ajan bölümünü izler: komutları çalıştırır (her biri için izin ister), `.gitignore` ayarını denetler, farkı gösterir ve oturumu yeniden açmanı söyler. Paketler ancak yeni oturumda yüklenir; kurulum orada teklif edilir. Komutları kendin çalıştırmak istersen, reponun içinde:
 
 ```bash
 claude plugin marketplace add furkancvk/devkit --scope project

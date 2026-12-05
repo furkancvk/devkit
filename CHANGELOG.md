@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- README: a section for an AI agent that is asked to install the kit from its address. It names the commands, the `.gitignore` check and the restart, so the result does not depend on the agent's reading of the rest. The commands were run in an empty repository: 0.2.0 installed from the marketplace and the next session offered the setup.
+
 ## core 0.2.0 (2026-12-05)
 
 Delegation, enforced. Measured on one machine over 14 days: 174 of 298 subagents ran past 200K tokens of context and 271 ran on Opus; 279 of them came from sessions where the kit was not loaded, so the written rule never applied.
