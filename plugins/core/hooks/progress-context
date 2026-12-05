@@ -1,25 +1,75 @@
 #!/usr/bin/env bash
-# SessionStart hook: prints the top of docs/PROGRESS.md so every session starts
-# knowing where the repository stands. Prints nothing when the file is absent.
+# SessionStart hook. Three jobs:
+#   1. If the kit is plugged in but the repository was never set up, say so, so
+#      that the agent offers to set it up. Nobody has to know a command.
+#   2. If the kit's own text in the repository (the team rules in AGENTS.md,
+#      memory/README.md, docs/specs/README.md) is older than this version of
+#      the kit, say so, so that the agent offers to bring it up to date.
+#   3. Print the top of docs/PROGRESS.md, so every session starts knowing where
+#      the repository stands.
+# Prints nothing when the repository is set up, current, and has no progress file.
 #
 # Runs on Windows (Git Bash), macOS and Linux through run-hook.cmd. It uses
 # shell builtins only, because the harness can start hooks with an empty PATH.
 # The file name has no extension on purpose: on Windows, Claude Code prepends
 # "bash" to commands that contain ".sh".
-file="${CLAUDE_PROJECT_DIR:-$PWD}/docs/PROGRESS.md"
-[ -f "$file" ] || exit 0
+root="${CLAUDE_PROJECT_DIR:-$PWD}"
+file="$root/docs/PROGRESS.md"
+case "$0" in
+  */*|*\\*) kit="${0%[/\\]*}/../skills" ;;
+  *) kit="../skills" ;;
+esac
+
+# Prints the revision number that follows "<!-- $2 r" in file $1; fails if there is none.
+revision() {
+  [ -f "$1" ] || return 1
+  while IFS= read -r line || [ -n "$line" ]; do
+    case "$line" in
+      *"<!-- $2 r"[0-9]*)
+        line="${line#*<!-- $2 r}"
+        printf '%s' "${line%%[!0-9]*}"
+        return 0
+        ;;
+    esac
+  done < "$1"
+  return 1
+}
+
+# Says "name rOLD -> rNEW" when the repository's copy ($1) is older than the kit's ($2).
+behind() {
+  theirs="$(revision "$1" "$3")" || return 0
+  ours="$(revision "$2" "$3")" || return 0
+  [ "$theirs" -lt "$ours" ] && stale="$stale $4 r$theirs -> r$ours;"
+  return 0
+}
+
 trap '' PIPE
 {
-  printf '%s\n\n' "Current state of this repository, from the top of docs/PROGRESS.md. Read the file for the rest, and update it when a meaningful piece of work is finished."
-  lines=0
-  chars=0
-  while IFS= read -r line || [ -n "$line" ]; do
-    lines=$((lines + 1))
-    chars=$((chars + ${#line} + 1))
-    if [ "$lines" -gt 80 ] || [ "$chars" -gt 4000 ]; then
-      break
+  if [ ! -f "$root/.claude/kit-setup-declined" ]; then
+    if ! revision "$root/AGENTS.md" "kit:team-rules" > /dev/null; then
+      printf '%s\n\n' "The kit is plugged into this repository, but the repository is not set up for it yet: AGENTS.md has no kit team-rules block. Before other work, ask the user whether to set it up now. If yes, call the Skill tool with core:repo-setup; it sets the repository up from the kit's defaults and asks only what it cannot know. If no, carry on with their request and do not ask again in this session. If they never want it, create the empty file .claude/kit-setup-declined and do not ask again."
+    else
+      stale=""
+      behind "$root/AGENTS.md" "$kit/repo-setup/templates/AGENTS.md" "kit:team-rules" "team rules"
+      behind "$root/memory/README.md" "$kit/repo-setup/templates/memory/README.md" "kit:file" "memory/README.md"
+      behind "$root/docs/specs/README.md" "$kit/architecture/templates/specs-README.md" "kit:file" "docs/specs/README.md"
+      if [ -n "$stale" ]; then
+        printf '%s\n\n' "The kit has been updated since this repository was set up:$stale Tell the user in one line and ask whether to bring the repository up to date. If yes, call the Skill tool with core:repo-setup; on a repository that is already set up it only replaces the kit's own text and adds what is new. If no, carry on and do not ask again in this session."
+      fi
     fi
-    printf '%s\n' "$line"
-  done < "$file"
+  fi
+  if [ -f "$file" ]; then
+    printf '%s\n\n' "Current state of this repository, from the top of docs/PROGRESS.md. Read the file for the rest, and update it when a meaningful piece of work is finished."
+    lines=0
+    chars=0
+    while IFS= read -r line || [ -n "$line" ]; do
+      lines=$((lines + 1))
+      chars=$((chars + ${#line} + 1))
+      if [ "$lines" -gt 80 ] || [ "$chars" -gt 4000 ]; then
+        break
+      fi
+      printf '%s\n' "$line"
+    done < "$file"
+  fi
 } 2>/dev/null || true
 exit 0
