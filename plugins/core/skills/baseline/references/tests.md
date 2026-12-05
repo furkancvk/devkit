@@ -1,0 +1,15 @@
+# Tests
+
+- Is there a test for each behaviour, named for the behaviour, rather than one per method? [SWE 12]
+- Does each test go through the public interface and check what can be observed, not which internal calls were made? [SWE 12; Fowler PracticalTestPyramid]
+- Is each test straight-line code a reader can follow without the helper it calls, even at the cost of some repetition? [SWE 12]
+- Does a failing test point at one cause? [Beck Test Desiderata: specific]
+- Are most tests small (one process, no sleep, no network, no disk), with few that go through the whole stack? [SWE 11; Fowler TestPyramid]
+- Is nothing tested at a high level that a lower level already covers? [Fowler PracticalTestPyramid]
+- Is there an integration test wherever data crosses a boundary in serialised form: the database, a queue, another service's API? [Fowler PracticalTestPyramid]
+- Does every test give the same result every time, alone and in any order? Waiting is done by polling for the state, not by sleeping. [SWE 11; Beck Test Desiderata: deterministic, isolated]
+- Is a flaky test fixed or removed, not rerun until it passes? [SWE 11]
+- Do the tests cover the edge cases and at least one failure path, not only the successful one? [GER Functionality, Tests]
+- Do the tests arrive in the same change as the code they test? [GER Small CLs]
+- Where a stand-in replaces a real dependency: is it a fake or a stub at the boundary, with expectations on calls kept for the few cases where the call is the behaviour? [Fowler TestDouble]
+- Do no automated tests run against production? [Fowler PracticalTestPyramid]
