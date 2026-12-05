@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# SubagentStart hook: gives every subagent the stop condition, so it does not
+# depend on the orchestrator remembering to write it into the brief. The kit's
+# own agents (core:*) carry the same text in their definitions and are skipped.
+#
+# Shell builtins only, no extension in the name: see progress-context.
+IFS= read -r -d '' input || true
+case "$input" in
+  *'"agent_type":"core:'*) exit 0 ;;
+esac
+printf '%s\n' '{"hookSpecificOutput":{"hookEventName":"SubagentStart","additionalContext":"You are a delegate with one task. When it is done, report and end; do not start a second task. If the task turns out larger than the brief described, or you have made about 100 tool calls, stop and report what is done and what is left instead of continuing. Keep output out of your context: use quiet flags, show failures only, and read the part of a file you need rather than the whole file. Report conclusions with file paths and line numbers, not pasted file contents."}}'
+exit 0
