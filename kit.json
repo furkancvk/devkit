@@ -7,5 +7,26 @@
   "default_packages": [
     "core",
     "superpowers"
+  ],
+  "packages": {
+    "core": [
+      "The kit itself: team rules, repository setup, delegation limits, checklists, project memory.",
+      "Always on. About 1,100 tokens a session."
+    ],
+    "superpowers": [
+      "Process skills: design, plan, test first, debugging, verify before done.",
+      "On by default. About 900 tokens a session; the process takes longer on small work, which the team rules exempt."
+    ],
+    "ui": [
+      "For repositories with a user interface: visual design that is not a template, and testing in a browser.",
+      "Turned on when the repository has a user interface. About 150 tokens a session."
+    ],
+    "caveman": [
+      "Shorter replies from the agent: answer first, no ceremony, short sentences. Code, commits and documents are left as they are.",
+      "Needs Node on each developer's machine and adds about 2,000 tokens to every session. Run this command again and answer n to turn it off."
+    ]
+  },
+  "ask": [
+    "caveman"
   ]
 }
